@@ -493,6 +493,18 @@ The single-VPS production shape uses:
 - file anchor on a persistent volume, with optional HTTP anchoring
 - verify-only companion routes through Caddy
 
+### Turnkey one-command VPS deploy
+
+For a single VPS the entire validated path is one command. It verifies prerequisites, generates the production environment file and the mTLS certificate set, runs the fail-closed production checks, builds and starts the stack, and waits on the Postgres healthcheck:
+
+```bash
+scripts/deploy-vps.sh --domain aegisclaw.io --gateway-key <VERCEL_AI_GATEWAY_KEY> --composio-key <COMPOSIO_KEY>
+```
+
+The script requires Docker Engine with Compose v5+, OpenSSL, Python 3 with the `cryptography` package, and Node 22. It writes `infra/.env.production` (never committed) and generates `infra/certs/` (never committed). It never prints generated secret values.
+
+### Manual VPS deploy
+
 ```bash
 python infra/generate-certs.py infra/certs
 cp infra/.env.production.example infra/.env.production
