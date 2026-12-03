@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AEGISCLAW — About</title>
+  <meta name="description" content="AEGISCLAW by I2sltd.tech — about the project, philosophy and team" />
+  <meta name="theme-color" content="#070b12" />
+  <meta property="og:title" content="AEGISCLAW — About" />
+  <meta property="og:description" content="About the AEGISCLAW custody boundary project" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aegisclaw.netlify.app/" />
+  <meta property="og:image" content="https://aegisclaw.netlify.app/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AEGISCLAW — every agent action should need a signed permission" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AEGISCLAW — About" />
+  <meta name="twitter:description" content="About the AEGISCLAW custody boundary project" />
+  <meta name="twitter:image" content="https://aegisclaw.netlify.app/assets/og.png" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="https://i2sltd.tech" aria-label="AEGISCLAW home" target="_blank" rel="noopener">
+        <img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34" />
+        <span class="brand-text">AEGIS<span>CLAW</span></span>
+        <span class="brand-by">by I2sltd.tech</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="#why">Why</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#evidence">Evidence</a>
+        <a class="nav-repo" href="https://github.com/i2stech-ltd/aegisclaw">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="why">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The failure mode</p>
+          <h2>An approval button is not a security boundary.</h2>
+          <p class="section-lede">If the model process still holds the credential or the live tool handle, a prompt injection can change the tool, the arguments or the target after the UI says “approved.” AEGISCLAW moves custody out of the model process.</p>
+        </div>
+        <div class="cards three">
+          <article class="card" data-reveal>
+            <span class="card-index">01</span>
+            <h3>Credentials leave the model</h3>
+            <p>The Brain receives narrow role tokens. Provider keys, signing keys and tool adapters belong to the Guardian only.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card-index">02</span>
+            <h3>Approval becomes a capability</h3>
+            <p>A human decision creates a signed, single-use permission bound to the exact canonical intent. Change one byte and execution is denied.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="card-index">03</span>
+            <h3>Every decision is evidence</h3>
+            <p>Hash-chained ledger entries, deterministic replay and signed checkpoints make the path inspectable after the fact.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://i2sltd.tech">
+            <img class="brand-mark" src="assets/mark.svg" alt="" width="28" height="28" />
+            <span class="brand-text">AEGIS<span>CLAW</span></span>
+          </a>
+          <p class="footer-copy">Guardian-enforced agent governance. Model output is a proposal, not an instruction.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/i2stech-ltd/aegisclaw">GitHub</a>
+          <a href="https://github.com/i2stech-ltd/aegisclaw/blob/main/docs/development/RELEASE_READINESS_CHECKLIST.md">Release status</a>
+          <a href="https://github.com/i2stech-ltd/aegisclaw/issues">Issues</a>
+        </div>
+        <div class="footer-meta">
+          <p><strong>AEGISCLAW by I2sltd.tech</strong></p>
+          <p>Creator / Programmer: David Akpoviroro Oke — MrIridescent, CEO i2sltd.tech.</p>
+          <p class="fine-print">Release candidate · locally verified · not independently audited.</p>
+        </div>
+        <div class="shell footer-bottom">
+          <span>© <span id="year">2026</span> I2sltd.tech. All rights reserved.</span>
+          <span class="mono">approval:write → Guardian only</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
