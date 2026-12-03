@@ -38,3 +38,6 @@ desktop.ini
 
 # Generated evidence (regenerate with scripts/generate-vectors.py)
 # test-vectors.json is intentionally COMMITTED as the frozen contract.
+
+# Local Netlify folder
+.netlify
