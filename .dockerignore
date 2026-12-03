@@ -1,0 +1,29 @@
+# Never bake local secrets, state, or certificates into an image.
+.env
+.env.*
+**/.env
+**/.env.*
+infra/certs/
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+
+# Dependency and build caches (rebuilt inside the image).
+node_modules
+**/node_modules
+.next
+**/.next
+.turbo
+**/.turbo
+dist
+**/dist
+*.tsbuildinfo
+
+# VCS and editor metadata.
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store

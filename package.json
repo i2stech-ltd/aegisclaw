@@ -1,0 +1,52 @@
+{
+  "name": "trustclaw-aegis",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "AEGISCLAW — verifiable autonomy for AI agents",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node scripts/test-all.mjs",
+    "test:vectors": "node scripts/check-vectors.mjs",
+    "test:boundary": "node scripts/check-brain-boundary.mjs",
+    "vectors": "python scripts/generate-vectors.py && node scripts/check-vectors.mjs",
+    "test:py": "python -m unittest discover -s packages/intent-schema/python/tests -v && python -m unittest discover -s packages/trust-protocol/python/tests -v",
+    "test:js": "node --test packages/intent-schema/typescript/test packages/trust-protocol/typescript/test",
+    "test:guardian": "python -m unittest discover -s apps/guardian/tests -v",
+    "test:brain": "node --test apps/brain/test",
+    "test:e2e": "node scripts/e2e-phase1.mjs",
+    "smoke:github": "node scripts/smoke-github-live.mjs",
+    "test:bench": "node packages/trustbench/runner.mjs",
+    "test:cli": "node --test apps/cli/test",
+    "test:release": "node scripts/check-release-metadata.mjs",
+    "test:extension": "node --test apps/extension/test",
+    "test:extension:manifest": "node apps/extension/scripts/check-manifest.mjs",
+    "test:boundary:extension": "node scripts/check-extension-boundary.mjs",
+    "extension:typecheck": "pnpm --filter @aegis-companion/extension typecheck",
+    "extension:build": "pnpm --filter @aegis-companion/extension build",
+    "report:bench": "node scripts/report-benchmark.mjs",
+    "deploy:check": "node apps/cli/index.mjs deploy-check",
+    "deploy:prod:check": "node apps/cli/index.mjs deploy-prod-check --env-file infra/.env.production",
+    "brain:dev": "pnpm --filter @aegis/brain dev",
+    "brain:build": "pnpm --filter @aegis/brain build",
+    "brain:typecheck": "pnpm --filter @aegis/brain typecheck",
+    "typecheck": "pnpm --filter @aegis/brain typecheck && pnpm --filter @aegis-companion/extension typecheck",
+    "lint": "pnpm --filter @aegis/brain lint",
+    "build:local": "pnpm --filter @aegis/brain build:local"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "msw",
+      "prisma",
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
+}

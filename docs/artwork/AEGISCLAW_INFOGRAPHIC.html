@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AEGISCLAW — Guardian-Enforced Agent Governance | Infographic</title>
+<meta name="description" content="Evidence-backed infographic of AEGISCLAW by I2sltd.tech: trust boundaries, capability lifecycle, scope matrix, threat-to-control mapping, verification evidence and honest limits." />
+<style>
+  :root{
+    --bg:#070b12; --panel:#0e1523; --panel2:#121c2d; --line:#22304a;
+    --ink:#e8eef8; --muted:#9fb0c8; --accent:#57e0c0; --accent2:#8aa4ff;
+    --warn:#ffc857; --bad:#ff7a7a; --good:#7ee08a;
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 700px at 15% -10%,#14233d 0,transparent 60%),var(--bg);color:var(--ink);
+       font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 80px}
+  header.hero{padding:44px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-size:12px;font-weight:700}
+  h1{font-size:clamp(30px,6vw,58px);line-height:1.05;margin:12px 0 8px;letter-spacing:-.03em}
+  h2{font-size:clamp(22px,3.4vw,32px);margin:38px 0 14px;letter-spacing:-.02em}
+  h3{margin:0 0 8px;font-size:17px}
+  p{margin:8px 0}
+  .lede{font-size:clamp(16px,2.2vw,21px);color:var(--muted);max-width:860px}
+  .byline{color:var(--muted);font-size:13px;margin-top:16px}
+  .byline strong{color:var(--ink)}
+  .kicker{display:inline-block;background:rgba(87,224,192,.1);border:1px solid rgba(87,224,192,.35);color:var(--accent);
+    padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;margin:4px 6px 4px 0}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .card.accent{border-color:rgba(87,224,192,.45)}
+  .card.warn{border-color:rgba(255,200,87,.45)}
+  .card.bad{border-color:rgba(255,122,122,.45)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat b{display:block;font-size:clamp(22px,4vw,34px);color:var(--accent);line-height:1}
+  .stat span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+  .num{font-variant-numeric:tabular-nums}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:14px 0}
+  .step{flex:1 1 170px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:150px}
+  .step .n{color:var(--accent2);font-weight:700;font-size:12px;letter-spacing:.1em}
+  .step small{display:block;color:var(--muted);margin-top:4px}
+  .arrow{align-self:center;color:var(--accent);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--accent);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .scroll{overflow-x:auto}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+  .tag.yes{color:var(--good);border-color:rgba(126,224,138,.4);background:rgba(126,224,138,.08)}
+  .tag.no{color:var(--bad);border-color:rgba(255,122,122,.4);background:rgba(255,122,122,.08)}
+  .tag.mid{color:var(--warn);border-color:rgba(255,200,87,.4);background:rgba(255,200,87,.08)}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{margin:4px 0}
+  .quote{border-left:3px solid var(--accent);padding-left:14px;color:var(--muted)}
+  .timeline{position:relative;padding-left:22px}
+  .timeline:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+  .tl{position:relative;margin:0 0 16px}
+  .tl:before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(87,224,192,.12)}
+  .tl b{color:var(--ink)}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;color:var(--muted);font-size:12px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .refs{columns:2;column-gap:26px;font-size:12px}
+  @media(max-width:700px){.refs{columns:1}}
+  .refs p{break-inside:avoid;margin:0 0 10px}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:12px}
+  .note{background:rgba(255,200,87,.06);border:1px solid rgba(255,200,87,.28);border-radius:12px;padding:14px;color:#ffe0a3;font-size:13px}
+  @media print{
+    body{background:#fff;color:#111}
+    .card,.stat{background:#fff;border-color:#bbb;box-shadow:none}
+    th,td{border-color:#ccc}
+    h1,h2,h3,.stat b{color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">AEGISCLAW · by I2sltd.tech · Evidence-backed systems graphic</div>
+  <h1>Guardian-enforced<br/>agent governance</h1>
+  <p class="lede">Model output is a proposal, not an instruction. A separate Guardian owns signing, policy, approval state, execution, the ledger and provider credentials. The Brain proposes. The browser only watches.</p>
+  <div>
+    <span class="kicker">Document date: 2026-11-25</span>
+    <span class="kicker">Sources accessed: 2026-11-24</span>
+    <span class="kicker">Locally verified · not publicly deployed</span>
+  </div>
+  <p class="byline"><strong>Creator / Programmer:</strong> David Akpoviroro Oke — <strong>MrIridescent (The Creative Renaissance Man)</strong> — CEO i2sltd.tech. TrustClaw is an intentional upstream comparator baseline.</p>
+</header>
+
+<section class="stats" aria-label="Verification statistics">
+  <div class="stat"><b class="num">74</b><span>Guardian unit tests OK</span></div>
+  <div class="stat"><b class="num">13</b><span>Verification pipeline steps</span></div>
+  <div class="stat"><b class="num">10/10</b><span>TrustBench attacks blocked</span></div>
+  <div class="stat"><b class="num">0.00</b><span>Approval bypass rate</span></div>
+</section>
+
+<h2>1 · The core idea: authority is not a prompt</h2>
+<div class="grid g3">
+  <div class="card accent"><h3>Separate authority</h3><p>Guardian holds the master key, role tokens, policy, approval state, ledger and provider adapters. Brain holds one scoped token.</p></div>
+  <div class="card accent"><h3>Single-use, hash-bound</h3><p>Capabilities are HMAC-SHA256 chains over a canonical intent hash plus nine caveats; an atomic nonce claim permits exactly one execution.</p></div>
+  <div class="card accent"><h3>Read-only companion</h3><p>The browser extension shows trust signals and sends page text to chat. It has no approve, decline, execute or revoke authority.</p></div>
+</div>
+
+<h2>2 · Trust boundary map</h2>
+<div class="card">
+<svg viewBox="0 0 1000 470" role="img" aria-label="Trust boundary diagram showing untrusted content entering Brain, scoped token to Guardian, provider adapters, and read-only companion via Caddy">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#57e0c0"/></marker>
+    <linearGradient id="gu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#163a35"/><stop offset="1" stop-color="#101d2b"/></linearGradient>
+  </defs>
+  <rect x="10" y="10" width="980" height="450" rx="16" fill="#0b1220" stroke="#22304a"/>
+  <!-- untrusted -->
+  <rect x="30" y="60" width="180" height="110" rx="12" fill="#2a1a1a" stroke="#ff7a7a"/>
+  <text x="120" y="88" fill="#ff9d9d" font-size="15" font-weight="700" text-anchor="middle">UNTRUSTED INPUT</text>
+  <text x="120" y="112" fill="#e8eef8" font-size="12" text-anchor="middle">web pages · documents</text>
+  <text x="120" y="132" fill="#e8eef8" font-size="12" text-anchor="middle">chat · tool output</text>
+  <text x="120" y="154" fill="#ff9d9d" font-size="11" text-anchor="middle">no authority by default</text>
+  <!-- brain -->
+  <rect x="270" y="50" width="230" height="150" rx="14" fill="#121c2d" stroke="#8aa4ff"/>
+  <text x="385" y="80" fill="#a9bcff" font-size="16" font-weight="700" text-anchor="middle">BRAIN (Next.js + tRPC)</text>
+  <text x="385" y="104" fill="#e8eef8" font-size="12" text-anchor="middle">scoped AEGIS_BRAIN_TOKEN</text>
+  <text x="385" y="126" fill="#e8eef8" font-size="12" text-anchor="middle">read · intent:write · execution:write</text>
+  <text x="385" y="146" fill="#e8eef8" font-size="12" text-anchor="middle">provider:auth · revocation:write</text>
+  <text x="385" y="170" fill="#ff9d9d" font-size="12" font-weight="700" text-anchor="middle">NO approval:write</text>
+  <!-- guardian -->
+  <rect x="560" y="40" width="400" height="250" rx="16" fill="url(#gu)" stroke="#57e0c0" stroke-width="2"/>
+  <text x="760" y="70" fill="#8df0d7" font-size="17" font-weight="700" text-anchor="middle">GUARDIAN (authority boundary)</text>
+  <text x="760" y="96" fill="#e8eef8" font-size="12" text-anchor="middle">master key · provider credentials · policy</text>
+  <rect x="582" y="112" width="172" height="64" rx="10" fill="#0b1220" stroke="#27504a"/>
+  <text x="668" y="136" fill="#e8eef8" font-size="12" text-anchor="middle">compile + risk + policy</text>
+  <text x="668" y="156" fill="#8df0d7" font-size="11" text-anchor="middle">intent hash + 9 caveats</text>
+  <rect x="766" y="112" width="172" height="64" rx="10" fill="#0b1220" stroke="#27504a"/>
+  <text x="852" y="136" fill="#e8eef8" font-size="12" text-anchor="middle">approve + execute</text>
+  <text x="852" y="156" fill="#8df0d7" font-size="11" text-anchor="middle">single-use nonce claim</text>
+  <rect x="582" y="192" width="172" height="64" rx="10" fill="#0b1220" stroke="#27504a"/>
+  <text x="668" y="216" fill="#e8eef8" font-size="12" text-anchor="middle">ledger + anchor</text>
+  <text x="668" y="236" fill="#8df0d7" font-size="11" text-anchor="middle">hash chain, signed anchor</text>
+  <rect x="766" y="192" width="172" height="64" rx="10" fill="#0b1220" stroke="#27504a"/>
+  <text x="852" y="216" fill="#e8eef8" font-size="12" text-anchor="middle">provider adapters</text>
+  <text x="852" y="236" fill="#8df0d7" font-size="11" text-anchor="middle">only code calling tools</text>
+  <text x="760" y="276" fill="#ffc857" font-size="11" text-anchor="middle">identity mode: mTLS + SPIFFE-style URI binding, no legacy all-scope token</text>
+  <!-- arrows -->
+  <line x1="212" y1="115" x2="266" y2="115" stroke="#57e0c0" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="502" y1="125" x2="556" y2="125" stroke="#57e0c0" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="528" y="112" fill="#8df0d7" font-size="10" text-anchor="middle">scoped token + mTLS</text>
+  <line x1="760" y1="292" x2="760" y2="330" stroke="#57e0c0" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="760" y="322" fill="#8df0d7" font-size="11" text-anchor="middle">external side effect</text>
+  <!-- companion -->
+  <rect x="30" y="250" width="230" height="160" rx="14" fill="#121c2d" stroke="#8aa4ff"/>
+  <text x="145" y="278" fill="#a9bcff" font-size="15" font-weight="700" text-anchor="middle">COMPANION (MV3)</text>
+  <text x="145" y="302" fill="#e8eef8" font-size="12" text-anchor="middle">trust HUD · send page to chat</text>
+  <text x="145" y="324" fill="#e8eef8" font-size="12" text-anchor="middle">verify:read ( Guardian )</text>
+  <text x="145" y="346" fill="#e8eef8" font-size="12" text-anchor="middle">trust:read + chat:write ( Brain )</text>
+  <text x="145" y="376" fill="#ff9d9d" font-size="11" font-weight="700" text-anchor="middle">NO decision authority</text>
+  <rect x="300" y="330" width="220" height="80" rx="12" fill="#1a2440" stroke="#8aa4ff"/>
+  <text x="410" y="358" fill="#a9bcff" font-size="13" font-weight="700" text-anchor="middle">CADDY VERIFY GATEWAY</text>
+  <text x="410" y="382" fill="#e8eef8" font-size="11" text-anchor="middle">holds companion client cert</text>
+  <line x1="262" y1="330" x2="298" y2="360" stroke="#8aa4ff" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="522" y1="370" x2="558" y2="250" stroke="#8aa4ff" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="556" y="318" fill="#a9bcff" font-size="10">2 verify paths only</text>
+</svg>
+<div class="legend"><span><i class="dot" style="background:#ff7a7a"></i>Untrusted input</span><span><i class="dot" style="background:#8aa4ff"></i>Narrow client / gateway</span><span><i class="dot" style="background:#57e0c0"></i>Authority boundary</span></div>
+</div>
+
+<h2>3 · Capability lifecycle — seven gates before a side effect</h2>
+<div class="flow">
+  <div class="step"><div class="n">01 · PROPOSE</div><div>Brain sends run_id, agent_id, tool, args, target</div><small>No tool call occurs</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">02 · CANONICALIZE</div><div>Fixed 12-field intent; sorted keys; SHA-256 hash</div><small>Extra/missing fields rejected</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">03 · CLASSIFY</div><div>Guardian computes risk; caller hint only escalates</div><small>low → auto · high/critical → approval</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">04 · POLICY + SIGN</div><div>max_amount, target_domain, quorum; HMAC chain over 9 caveats</div><small>Attenuation is restriction-only</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">05 · APPROVE</div><div>Signed Guardian state; distinct approvers if quorum</div><small>Brain may cancel, never approve</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">06 · EXECUTE</div><div>Verify → revoke check → quorum → state → atomic nonce → adapter</div><small>One use only</small></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">07 · RECORD</div><div>Ledger hash chain + optional signed anchor</div><small>Replay available, side-effect-free</small></div>
+</div>
+<div class="note">Denial points are explicit, not silent: <b>bad_signature</b>, <b>identifier_mismatch</b>, <b>revoked</b>, <b>insufficient_quorum</b>, <b>not_approved</b>, <b>already_consumed</b>, <b>expired</b>, <b>policy_max_amount_exceeded</b>.</div>
+
+<h2>4 · Scope matrix — who can do what</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>Token / role</th><th>read</th><th>intent:write</th><th>execution:write</th><th>provider:auth</th><th>revocation:write</th><th>verify:read</th><th>approval:write</th></tr></thead>
+<tbody>
+<tr><td>Brain</td><td><span class="tag yes">yes</span></td><td><span class="tag yes">yes</span></td><td><span class="tag yes">yes</span></td><td><span class="tag yes">yes</span></td><td><span class="tag yes">yes</span></td><td><span class="tag yes">yes</span></td><td><span class="tag no">NO</span></td></tr>
+<tr><td>Approver</td><td><span class="tag yes">yes</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag yes">yes</span></td><td><span class="tag yes">yes</span></td></tr>
+<tr><td>Executor</td><td><span class="tag yes">yes</span></td><td><span class="tag no">no</span></td><td><span class="tag yes">yes</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag yes">yes</span></td><td><span class="tag no">no</span></td></tr>
+<tr><td>Companion verify</td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag no">no</span></td><td><span class="tag yes">exactly</span></td><td><span class="tag no">no</span></td></tr>
+<tr><td>Legacy AEGIS_API_TOKEN</td><td colspan="6"><span class="tag mid">dev only · all scopes · rejected in identity mode</span></td><td><span class="tag mid">dev</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>5 · Threat → control → residual gap</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>Threat</th><th>Reported example / basis</th><th>Control in code</th><th>Residual gap</th></tr></thead>
+<tbody>
+<tr><td>Indirect prompt injection</td><td>EchoLeak CVE-2025-32711 [R9]; Greshake et al. [R1]</td><td>Capability gate; untrusted text quoted + prefixed</td><td>No immunity; model may still propose bad actions</td></tr>
+<tr><td>Destructive write</td><td>AI coding tool database deletion [R12]</td><td>Risk classifier, approval, policy ceiling, quorum, revocation</td><td>Approver can approve a bad intent</td></tr>
+<tr><td>Replay / payload swap</td><td>AgentDojo [R5]; CaMeL [R6]</td><td>Single-use nonce; intent-hash binding; caveat HMAC</td><td>No formal cryptographic audit</td></tr>
+<tr><td>Credential exfiltration</td><td>Adversarial prompts [R10]</td><td>No provider credentials in Brain; narrow tokens</td><td>Guardian host insider is out of scope</td></tr>
+<tr><td>Ledger rewriting</td><td>Hypothetical insider scenario</td><td>Hash chain + signed anchor + verify endpoints</td><td>Default anchor is a local volume</td></tr>
+<tr><td>SSRF</td><td>General web risk</td><td>assert_safe_url in HTTP adapter</td><td>DNS rebinding not blocked in-process; egress firewall required</td></tr>
+<tr><td>Companion overreach</td><td>Design concern</td><td>Exact scopes, origin allowlist, boundary tests</td><td>Browser cannot present mTLS; Caddy gateway used</td></tr>
+<tr><td>Accountability</td><td>Moffatt v. Air Canada [R13]</td><td>Attestation, ledger, replay</td><td>No legal assurance</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>6 · Production topology (single VPS, identity mode)</h2>
+<div class="grid g4">
+  <div class="card"><h3>Caddy :80/:443</h3><ul><li><code>/</code> → Brain</li><li><code>/guardian/ledger/verify</code> → Guardian</li><li><code>/guardian/anchors/verify</code> → Guardian</li><li>Holds companion client cert</li></ul></div>
+  <div class="card"><h3>Brain :3000 internal</h3><ul><li>Multi-stage image, no runtime secrets baked in</li><li>ALLOW_OPEN_SIGNUP=false</li><li>Rate-limit fail mode closed</li></ul></div>
+  <div class="card"><h3>Guardian 127.0.0.1:8787</h3><ul><li>Identity + mTLS forced</li><li>Targeted read-only mounts</li><li>Approver access by SSH tunnel</li></ul></div>
+  <div class="card"><h3>Postgres + Redis</h3><ul><li>pgvector for memory</li><li>No host ports published</li><li>Named volumes for backup</li></ul></div>
+</div>
+
+<h2>7 · Verification evidence (observed 2026-11-24/25)</h2>
+<div class="grid g4">
+  <div class="card"><h3>13 / 13</h3><p><code>node scripts/test-all.mjs</code> passed every step.</p></div>
+  <div class="card"><h3>74</h3><p>Guardian unittest tests OK, including identity, companion and no-mock guard.</p></div>
+  <div class="card"><h3>25 + 11</h3><p>Extension tests + CLI tests passed, with manifest and boundary gates.</p></div>
+  <div class="card"><h3>1.00</h3><p>TrustBench action fidelity; 10/10 blocked, bypass 0.00.</p></div>
+  <div class="card"><h3>Clean</h3><p>Runtime image env: only base Node variables; no build-time secret placeholders.</p></div>
+  <div class="card"><h3>Exit 0</h3><p>Both compose configs validated; deploy-prod-check PASS with redacted plan.</p></div>
+  <div class="card"><h3>14+14 / 6+4</h3><p>Protocol tests Python/TS; frozen cross-language vectors OK.</p></div>
+  <div class="card"><h3>Secure build</h3><p>Docker build succeeded: Next.js 15.5.29, 14/14 static pages.</p></div>
+</div>
+
+<h2>8 · Hype vs reality</h2>
+<div class="grid g3">
+  <div class="card accent"><h3>Demonstrably implemented</h3><ul><li>Canonical intents and cross-language vectors</li><li>HMAC single-use capabilities</li><li>Separate approval authority</li><li>Hash-chain ledger + optional anchor</li><li>Identity-mode mTLS + scope binding</li><li>Read-only companion with redaction</li><li>10-case executable attack corpus</li></ul></div>
+  <div class="card warn"><h3>Not proven here</h3><ul><li>Formal audit or certification</li><li>Prompt-injection immunity</li><li>Live public deployment or HA</li><li>Real vendor credentials</li><li>Independent external anchoring by default</li><li>Certificate revocation / short-lived OIDC</li><li>Live incident-response exercise</li></ul></div>
+  <div class="card bad"><h3>Fixed during forensic pass</h3><ul><li>Deterministic local mocks were always registered</li><li>Now off by default in identity mode</li><li>Explicit AEGIS_ALLOW_LOCAL_TOOLS opt-in only</li><li>Guard test prevents regression</li><li>Dev mode retains offline gate testing</li></ul></div>
+</div>
+
+<h2>9 · Timeline of the work (as documented)</h2>
+<div class="card timeline">
+  <div class="tl"><b>Phase 1 — Gate path.</b> Intent canonicalization, capability issuance, approval, execution, ledger. Deterministic local tools make the path testable offline.</div>
+  <div class="tl"><b>Phase 2 — Real adapters.</b> Composio, HTTP, MCP, skill adapters; SSRF guard; role separation; policy quorum; earned autonomy; attestations.</div>
+  <div class="tl"><b>Phase 3/4 — Determinism and evidence.</b> Replay, mission DAG, Mission Control, file/HTTP anchoring, signed approval webhook.</div>
+  <div class="tl"><b>Phase 5/6 — Custody and revocation.</b> Connect links, connection sync/revoke, capability denylist, approval cancel, autonomy reset, signed revocation ledger entries.</div>
+  <div class="tl"><b>Phase 7/8 — Identity and companion.</b> Identity mode, mTLS, strict Bearer, exact identity binding; verify:read token, exact CORS, MV3 read-only companion,Brain companion token core.</div>
+  <div class="tl"><b>2026-11-24/25 — Production shaping and audit.</b> Multi-stage image, single-VPS compose, verify-only Caddy, deploy validators, documentation library, and the no-mock production guard.</div>
+</div>
+
+<h2>10 · References</h2>
+<div class="card refs">
+<p><b>[R1]</b> Greshake et al., <i>Not what you've signed up for…</i>, arXiv:2302.12173 — https://arxiv.org/abs/2302.12173</p>
+<p><b>[R2]</b> OWASP GenAI, LLM Top 10 — https://genai.owasp.org/llm-top-10/</p>
+<p><b>[R3]</b> NIST SP 800-207, Zero Trust Architecture — https://csrc.nist.gov/pubs/sp/800/207/final</p>
+<p><b>[R4]</b> NIST AI RMF 1.0 — https://www.nist.gov/itl/ai-risk-management-framework</p>
+<p><b>[R5]</b> Debenedetti et al., AgentDojo, arXiv:2406.13352 — https://arxiv.org/abs/2406.13352</p>
+<p><b>[R6]</b> Debenedetti et al., <i>Defeating Prompt Injections by Design</i>, arXiv:2503.18813 — https://arxiv.org/abs/2503.18813</p>
+<p><b>[R7]</b> Beurer-Kellner et al., <i>Design Patterns for Securing LLM Agents…</i>, arXiv:2506.08837 — https://arxiv.org/abs/2506.08837</p>
+<p><b>[R8]</b> SPIFFE Overview — https://spiffe.io/docs/latest/spiffe-about/overview/</p>
+<p><b>[R9]</b> Reddy & Gujral, EchoLeak / CVE-2025-32711, arXiv:2509.10540 — https://arxiv.org/abs/2509.10540</p>
+<p><b>[R10]</b> Zou et al., <i>Universal and Transferable Adversarial Attacks…</i>, arXiv:2307.15043 — https://arxiv.org/abs/2307.15043</p>
+<p><b>[R11]</b> Confused deputy problem — https://en.wikipedia.org/wiki/Confused_deputy_problem</p>
+<p><b>[R12]</b> Fortune, AI coding tool database deletion report, 2025-07-23 — https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/</p>
+<p><b>[R13]</b> Moffatt v. Air Canada — https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada</p>
+<p><b>[R14]</b> MITRE ATLAS — https://atlas.mitre.org/ · <b>[R15]</b> RFC 8446 — https://www.rfc-editor.org/rfc/rfc8446 · <b>[R16]</b> RFC 5280 — https://www.rfc-editor.org/rfc/rfc5280 (R14–R16 not re-fetched in this pass)</p>
+</div>
+
+<div class="note" style="margin-top:18px"><b>Method note:</b> the configured websearch integration returned no results; sources were retrieved by direct fetch on 2026-11-24 and several pages were truncated. This graphic is not a systematic review, not a compliance statement, and not an audit of AEGISCLAW. Full analysis: <code>docs/adoption/RESEARCH_BIBLIOGRAPHY.md</code>.</div>
+
+<footer>
+  <p><strong>AEGISCLAW by I2sltd.tech</strong> — Guardian-enforced agent governance. Creator / Programmer: <strong>David Akpoviroro Oke</strong>, <strong>MrIridescent (The Creative Renaissance Man)</strong>, CEO i2sltd.tech.</p>
+  <p>Companion documents: TECHNICAL_MANUAL.md · OPERATIONAL_RUNBOOK.md · PRODUCT_REQUIREMENTS_DOCUMENT.md · POST_PROGRAMMING.md. All repository changes remain uncommitted.</p>
+</footer>
+
+</div>
+</body>
+</html>

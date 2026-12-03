@@ -1,0 +1,10 @@
+{
+  "name": "@aegis/deploy-cli",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "aegis-deploy": "./index.mjs"
+  },
+  "description": "Dependency-free AEGIS deployment validation CLI"
+}

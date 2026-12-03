@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "id": "composio",
+      "type": "composio",
+      "base_url": "https://backend.composio.dev",
+      "discover_path": "/api/v3.1/tools?toolkit_slug=github&limit=1000",
+      "execute_path": "/api/v3.1/tools/execute/{tool}",
+      "api_key_env": "AEGIS_COMPOSIO_API_KEY",
+      "api_key_header": "x-api-key",
+      "timeout": 10.0
+    }
+  ]
+}

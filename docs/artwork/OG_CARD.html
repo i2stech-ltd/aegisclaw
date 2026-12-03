@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AEGISCLAW social card</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background:
+      radial-gradient(720px 420px at 8% -12%, #16304f 0, transparent 60%),
+      radial-gradient(620px 380px at 98% 4%, #232146 0, transparent 58%),
+      #070b12;
+    color: #e8eef8;
+    font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 64px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(87,224,192,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(87,224,192,.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(720px 480px at 20% 10%, #000 0, transparent 80%);
+    -webkit-mask-image: radial-gradient(720px 480px at 20% 10%, #000 0, transparent 80%);
+    pointer-events: none;
+  }
+  .top { display: flex; align-items: center; gap: 14px; position: relative; }
+  .mark { width: 44px; height: 44px; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: .2em; }
+  .brand span { color: #57e0c0; }
+  .by { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #75879f; font-weight: 700; padding-left: 16px; border-left: 1px solid #22304a; }
+  h1 { font-size: 62px; line-height: 1.06; letter-spacing: -.03em; font-weight: 780; max-width: 900px; position: relative; }
+  h1 em { font-style: normal; color: #57e0c0; }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; position: relative; }
+  .pipeline { display: flex; gap: 8px; align-items: center; }
+  .pipeline span { font: 12px/1 ui-monospace, Menlo, Consolas, monospace; color: #9fb0c8; border: 1px solid #22304a; border-radius: 999px; padding: 9px 14px; background: rgba(14,21,35,.7); }
+  .pipeline b { color: #57e0c0; font-weight: 700; }
+  .claim { text-align: right; font-size: 14px; color: #75879f; max-width: 320px; }
+  .claim strong { display: block; color: #e8eef8; font-size: 15px; margin-bottom: 4px; }
+  .accent-line { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, #57e0c0, #8aa4ff, transparent); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="accent-line"></div>
+
+  <div class="top">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#57e0c0"/><stop offset="1" stop-color="#8aa4ff"/></linearGradient></defs>
+      <path d="M32 4 8 13v18c0 14.9 10.2 25.8 24 29 13.8-3.2 24-14.1 24-29V13L32 4Z" fill="#0b1220" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M22 32.5l7 7 13-14" fill="none" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand">AEGIS<span>CLAW</span></span>
+    <span class="by">by I2sltd.tech</span>
+  </div>
+
+  <h1>Every agent action should need a <em>signed permission.</em></h1>
+
+  <div class="bottom">
+    <div class="pipeline">
+      <span>Brain proposes</span>
+      <span>Human approves</span>
+      <span><b>Guardian</b> executes</span>
+      <span>Ledger proves</span>
+    </div>
+    <div class="claim">
+      <strong>Model output is a proposal, not an instruction.</strong>
+      Release candidate · locally verified · not independently audited
+    </div>
+  </div>
+</body>
+</html>

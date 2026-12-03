@@ -1,0 +1,5 @@
+packages:
+  - "packages/*/typescript"
+  - "apps/brain"
+  - "apps/cli"
+  - "apps/extension"

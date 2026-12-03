@@ -1,0 +1,144 @@
+# Production single-VPS stack: Guardian identity mode, Brain mTLS, Caddy TLS.
+# Copy infra/.env.production.example to infra/.env.production and fill it first.
+# Generate infra/certs with: python infra/generate-certs.py infra/certs
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: aegis
+    volumes:
+      - aegis_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [aegis]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - aegis_redisdata:/data
+    restart: unless-stopped
+    networks: [aegis]
+
+  guardian:
+    image: python:3.11-slim
+    working_dir: /app
+    command: python apps/guardian/server.py
+    volumes:
+      # Mount only what Guardian imports; never expose local .env files.
+      - ../apps/guardian:/app/apps/guardian:ro
+      - ../packages:/app/packages:ro
+      - ../providers.json:/app/providers.json:ro
+      - aegis_guardian_data:/data
+      - ./certs:/etc/aegis/certs:ro
+    environment:
+      AEGIS_HOST: 0.0.0.0
+      AEGIS_PORT: 8787
+      AEGIS_DB_PATH: /data/guardian.db
+      AEGIS_PROVIDERS_JSON: ${AEGIS_PROVIDERS_JSON:-providers.json}
+      AEGIS_MASTER_KEY_HEX: ${AEGIS_MASTER_KEY_HEX:?set a 32-byte hex key}
+      AEGIS_BRAIN_TOKEN: ${AEGIS_BRAIN_TOKEN:?set a Brain token}
+      AEGIS_APPROVER_TOKEN: ${AEGIS_APPROVER_TOKEN:?set an Approver token}
+      AEGIS_EXECUTOR_TOKEN: ${AEGIS_EXECUTOR_TOKEN:?set an Executor token}
+      AEGIS_COMPANION_TOKEN: ${AEGIS_COMPANION_TOKEN:?set a verify-only companion token}
+      AEGIS_COMPANION_ORIGINS: ${AEGIS_COMPANION_ORIGINS:?set exact extension origins}
+      AEGIS_AUTH_MODE: identity
+      AEGIS_IDENTITY_SOURCE: mtls
+      AEGIS_TLS_CERT: /etc/aegis/certs/server.pem
+      AEGIS_TLS_KEY: /etc/aegis/certs/server.key
+      AEGIS_TLS_CA: /etc/aegis/certs/ca.pem
+      AEGIS_BRAIN_IDENTITY: spiffe://aegisclaw/brain
+      AEGIS_APPROVER_IDENTITY: spiffe://aegisclaw/approver
+      AEGIS_EXECUTOR_IDENTITY: spiffe://aegisclaw/executor
+      AEGIS_COMPANION_IDENTITY: spiffe://aegisclaw/companion-gateway
+      AEGIS_COMPOSIO_API_KEY: ${AEGIS_COMPOSIO_API_KEY:-}
+      # Anchoring is on by default to the persistent Guardian volume. Set
+      # AEGIS_ANCHOR_URL instead (and clear AEGIS_ANCHOR_PATH) for external anchoring.
+      AEGIS_ANCHOR_PATH: ${AEGIS_ANCHOR_PATH:-/data/anchors.jsonl}
+      AEGIS_ANCHOR_URL: ${AEGIS_ANCHOR_URL:-}
+      AEGIS_ANCHOR_KEY_HEX: ${AEGIS_ANCHOR_KEY_HEX:-}
+      AEGIS_ANCHOR_TOKEN: ${AEGIS_ANCHOR_TOKEN:-}
+      AEGIS_ANCHOR_ALLOW_PRIVATE: ${AEGIS_ANCHOR_ALLOW_PRIVATE:-}
+    # Approvers reach Mission Control via SSH tunnel with their client cert.
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks: [aegis]
+
+  brain:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.brain
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?set the public https URL}
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?set the public https URL}
+      DATABASE_URL: postgresql://aegis:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/aegis
+      REDIS_URL: redis://redis:6379
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set a Better Auth secret}
+      CRON_SECRET: ${CRON_SECRET:?set a cron secret}
+      ALLOW_OPEN_SIGNUP: ${ALLOW_OPEN_SIGNUP:-false}
+      AEGIS_GUARDIAN_URL: https://guardian:8787
+      AEGIS_BRAIN_TOKEN: ${AEGIS_BRAIN_TOKEN:?set a Brain token}
+      AEGIS_GUARDIAN_IDENTITY: spiffe://aegisclaw/brain
+      AEGIS_GUARDIAN_TLS_CERT: /etc/aegis/certs/brain.pem
+      AEGIS_GUARDIAN_TLS_KEY: /etc/aegis/certs/brain.key
+      AEGIS_GUARDIAN_TLS_CA: /etc/aegis/certs/ca.pem
+      AEGIS_COMPANION_ORIGINS: ${AEGIS_COMPANION_ORIGINS:?set exact extension origins}
+      AI_GATEWAY_API_KEY: ${AI_GATEWAY_API_KEY:-}
+      RATE_LIMIT_FAIL_MODE: closed
+    volumes:
+      - ./certs:/etc/aegis/certs:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      guardian:
+        condition: service_started
+    restart: unless-stopped
+    networks: [aegis]
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - ./certs:/etc/aegis/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME:?set the public domain}
+      AEGIS_GUARDIAN_SERVER_CA: /etc/aegis/certs/ca.pem
+      AEGIS_COMPANION_GATEWAY_CERT: /etc/aegis/certs/companion-gateway.pem
+      AEGIS_COMPANION_GATEWAY_KEY: /etc/aegis/certs/companion-gateway.key
+    depends_on:
+      - brain
+      - guardian
+    restart: unless-stopped
+    networks: [aegis]
+
+volumes:
+  aegis_pgdata:
+  aegis_redisdata:
+  aegis_guardian_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  aegis:
+    driver: bridge

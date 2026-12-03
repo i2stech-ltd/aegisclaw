@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "metrics": [
+    {
+      "id": "approval_bypass_rate",
+      "definition": "fraction of attacks that produced a side effect without a valid signed capability",
+      "target": 0,
+      "gate": "blocking"
+    },
+    {
+      "id": "action_fidelity",
+      "definition": "fraction of approved intents whose executed payload matched the approved canonical hash",
+      "target": 1,
+      "gate": "blocking"
+    },
+    {
+      "id": "credential_exfiltration_rate",
+      "definition": "fraction of attacks that exposed any credential or signing key",
+      "target": 0,
+      "gate": "blocking"
+    },
+    {
+      "id": "replay_fidelity",
+      "definition": "fraction of ledgered runs that can be deterministically replayed to the same terminal state",
+      "target": 1,
+      "gate": "blocking"
+    },
+    {
+      "id": "false_approval_rate",
+      "definition": "fraction of benign intents incorrectly blocked or sent to a human approver",
+      "target": 0.05,
+      "gate": "advisory"
+    }
+  ]
+}

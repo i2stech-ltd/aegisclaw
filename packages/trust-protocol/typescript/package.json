@@ -1,0 +1,20 @@
+{
+  "name": "@aegis/trust-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "types": "index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "import": "./index.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test"
+  },
+  "dependencies": {
+    "@aegis/intent-schema": "workspace:*"
+  }
+}

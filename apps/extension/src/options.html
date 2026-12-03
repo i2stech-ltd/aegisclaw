@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AEGISCLAW Companion Settings</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="options">
+    <main class="card options">
+      <header class="header">
+        <h1>Companion settings</h1>
+        <p class="muted">Narrow, revocable credentials for a read-only companion.</p>
+      </header>
+
+      <p class="notice">
+        This extension is read-only and has no approval authority. Decisions are made
+        in Mission Control, never here. Tokens expire after seven days.
+      </p>
+
+      <form id="settings-form" novalidate>
+        <div class="field">
+          <label for="brain-base-url">Brain base URL</label>
+          <input id="brain-base-url" name="brain-base-url" type="url" inputmode="url" spellcheck="false" required />
+        </div>
+
+        <div class="field">
+          <label for="guardian-base-url">Guardian verify base URL</label>
+          <input id="guardian-base-url" name="guardian-base-url" type="url" inputmode="url" spellcheck="false" required />
+        </div>
+
+        <div class="field">
+          <label for="brain-token">Brain companion token</label>
+          <input id="brain-token" name="brain-token" type="password" autocomplete="off" spellcheck="false" />
+          <p class="hint">Scope: trust HUD reads and chat writes only.</p>
+        </div>
+
+        <div class="field">
+          <label for="guardian-token">Guardian verify token</label>
+          <input id="guardian-token" name="guardian-token" type="password" autocomplete="off" spellcheck="false" />
+          <p class="hint">Scope: ledger and anchor verification only.</p>
+        </div>
+
+        <button id="save-settings" class="button" type="submit">Save settings</button>
+        <p id="save-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="muted footer-note">
+        Self-hosters: add your exact Brain and Guardian origins to both manifest files
+        before loading the extension. Localhost origins are included by default.
+      </p>
+    </main>
+    <script type="module" src="../dist/options.js"></script>
+  </body>
+</html>

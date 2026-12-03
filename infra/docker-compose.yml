@@ -1,0 +1,104 @@
+# Dependency stack plus the Guardian application. The production Brain is a
+# separate service; this starter does not fabricate a Next.js container.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: aegis
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - aegis_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [aegis]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - aegis_redisdata:/data
+    networks: [aegis]
+
+  guardian:
+    image: python:3.11-slim
+    working_dir: /app
+    command: python apps/guardian/server.py
+    volumes:
+      - ../:/app:ro
+      - aegis_guardian_data:/data
+    environment:
+      AEGIS_HOST: 0.0.0.0
+      AEGIS_PORT: 8787
+      AEGIS_DB_PATH: /data/guardian.db
+      AEGIS_MASTER_KEY_HEX: ${AEGIS_MASTER_KEY_HEX:?set a 32-byte hex key}
+      AEGIS_BRAIN_TOKEN: ${AEGIS_BRAIN_TOKEN:?set a Brain token}
+      AEGIS_APPROVER_TOKEN: ${AEGIS_APPROVER_TOKEN:?set an Approver token}
+      AEGIS_EXECUTOR_TOKEN: ${AEGIS_EXECUTOR_TOKEN:?set an Executor token}
+      # Optional browser companion. The token is verify-only; see .env.example.
+      AEGIS_COMPANION_TOKEN: ${AEGIS_COMPANION_TOKEN:-}
+      AEGIS_COMPANION_IDENTITY: ${AEGIS_COMPANION_IDENTITY:-}
+      AEGIS_COMPANION_ORIGINS: ${AEGIS_COMPANION_ORIGINS:-}
+      # Opt-in identity mode. Leave unset for the starter's dev-mode behavior.
+      AEGIS_AUTH_MODE: ${AEGIS_AUTH_MODE:-dev}
+      AEGIS_IDENTITY_SOURCE: ${AEGIS_IDENTITY_SOURCE:-}
+      AEGIS_TLS_CERT: ${AEGIS_TLS_CERT:-}
+      AEGIS_TLS_KEY: ${AEGIS_TLS_KEY:-}
+      AEGIS_TLS_CA: ${AEGIS_TLS_CA:-}
+      AEGIS_BRAIN_IDENTITY: ${AEGIS_BRAIN_IDENTITY:-}
+      AEGIS_APPROVER_IDENTITY: ${AEGIS_APPROVER_IDENTITY:-}
+      AEGIS_EXECUTOR_IDENTITY: ${AEGIS_EXECUTOR_IDENTITY:-}
+      AEGIS_PROVIDERS_JSON: ${AEGIS_PROVIDERS_JSON:-}
+      # Guardian-only provider credentials. Add one line per api_key_env used by
+      # your generic HTTP adapters. Never put these in the Brain service.
+      AEGIS_COMPOSIO_API_KEY: ${AEGIS_COMPOSIO_API_KEY:-}
+      AEGIS_ANCHOR_PATH: ${AEGIS_ANCHOR_PATH:-/data/anchors.jsonl}
+    expose:
+      - "8787"
+    depends_on:
+      redis:
+        condition: service_started
+    networks: [aegis]
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Set AEGIS_CADDY_CONFIG=./Caddyfile.companion for the verify-only
+      # gateway used by the browser companion in Guardian identity mode.
+      - ${AEGIS_CADDY_CONFIG:-./Caddyfile}:/etc/caddy/Caddyfile:ro
+      # Optional companion gateway certs. Mount a directory containing
+      # companion-gateway.pem/key and guardian-server-ca.pem when using
+      # infra/Caddyfile.companion with Guardian identity mode.
+      - ${AEGIS_CADDY_CERT_DIR:-./certs}:/etc/caddy/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+      # Paths inside the Caddy container, e.g. /etc/caddy/certs/companion-gateway.pem.
+      AEGIS_GUARDIAN_SERVER_CA: ${AEGIS_GUARDIAN_SERVER_CA:-}
+      AEGIS_COMPANION_GATEWAY_CERT: ${AEGIS_COMPANION_GATEWAY_CERT:-}
+      AEGIS_COMPANION_GATEWAY_KEY: ${AEGIS_COMPANION_GATEWAY_KEY:-}
+    depends_on:
+      - guardian
+    networks: [aegis]
+
+volumes:
+  aegis_pgdata:
+  aegis_redisdata:
+  aegis_guardian_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  aegis:
+    driver: bridge

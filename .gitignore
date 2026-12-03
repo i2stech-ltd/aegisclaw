@@ -1,0 +1,40 @@
+# Runtime / secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.db
+*.sqlite
+*.sqlite3
+cookie.txt
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.pnpm-store/
+.next/
+out/
+.turbo/
+.vercel/
+next-env.d.ts
+src/generated/
+*.pem
+.trustclaw-deploy.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+desktop.ini
+
+# Generated evidence (regenerate with scripts/generate-vectors.py)
+# test-vectors.json is intentionally COMMITTED as the frozen contract.

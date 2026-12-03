@@ -1,0 +1,52 @@
+# Optional browser-companion verification gateway.
+#
+# Use this file ONLY when Guardian runs with AEGIS_AUTH_MODE=identity and the
+# browser extension needs a direct verification path. Guardian then requires
+# TLS and a client certificate on every connection, so this gateway is a
+# verify-only site: it exposes just the two read-only verification endpoints
+# and returns 404 for everything else. Run the normal application routes on a
+# separate site/listener backed by a dev-mode Guardian instance.
+#
+# Required env (see root .env.example):
+#   DOMAIN_NAME
+#   AEGIS_COMPANION_GATEWAY_CERT   client cert presented to Guardian
+#   AEGIS_COMPANION_GATEWAY_KEY    matching client key
+#   AEGIS_GUARDIAN_SERVER_CA       CA that signed Guardian's server cert
+# Mount these into Caddy via AEGIS_CADDY_CERT_DIR in infra/docker-compose.yml.
+#
+# Guardian-side companion settings must match:
+#   AEGIS_COMPANION_TOKEN, AEGIS_COMPANION_IDENTITY, AEGIS_COMPANION_ORIGINS
+
+{$DOMAIN_NAME} {
+	encode zstd gzip
+
+	@verify path /guardian/ledger/verify /guardian/anchors/verify
+
+	handle @verify {
+		uri strip_prefix /guardian
+		reverse_proxy https://guardian:8787 {
+			transport http {
+				tls
+				tls_trust_pool file {$AEGIS_GUARDIAN_SERVER_CA}
+				tls_server_name guardian
+				tls_client_auth {$AEGIS_COMPANION_GATEWAY_CERT} {$AEGIS_COMPANION_GATEWAY_KEY}
+			}
+			header_up Host guardian:8787
+		}
+	}
+
+	# No catch-all to Guardian: the extension needs only verification reads,
+	# and the starter Caddyfile's root proxy exposed the whole Guardian API.
+	handle {
+		respond "Not found" 404
+	}
+
+	request_body {
+		max_size 16MB
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

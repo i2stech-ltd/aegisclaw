@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# The site is a static project homepage with no private paths.

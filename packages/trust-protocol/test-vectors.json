@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "name": "trustclaw-aegis-cross-language-contract",
+    "version": 1,
+    "note": "Both language implementations must reproduce every field exactly."
+  },
+  "master_hex": "6161616161616161616161616161616161616161616161616161616161616161",
+  "genesis_root": "01d743f04a0536009893d732d0a73b0a9d32de2cef36700a671dc5e3e3061eda",
+  "intent": {
+    "schema_version": "aegis.intent/v1",
+    "run_id": "run_01J9ZQ3M5K7P",
+    "agent_id": "user_42",
+    "tool": "composio.gmail_send_email",
+    "action_class": "external_write",
+    "args": {
+      "to": "operator@example.com",
+      "subject": "Q3 report — café",
+      "attachments": [
+        "a.pdf",
+        "b.pdf"
+      ]
+    },
+    "target": "gmail:operator@example.com",
+    "risk": "high",
+    "policy_version": "policy-v1",
+    "nonce": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "issued_at": 1700000000,
+    "expiry": 1700000300
+  },
+  "canonical": "{\"action_class\":\"external_write\",\"agent_id\":\"user_42\",\"args\":{\"attachments\":[\"a.pdf\",\"b.pdf\"],\"subject\":\"Q3 report — café\",\"to\":\"operator@example.com\"},\"expiry\":1700000300,\"issued_at\":1700000000,\"nonce\":\"0f1e2d3c4b5a69788796a5b4c3d2e1f0\",\"policy_version\":\"policy-v1\",\"risk\":\"high\",\"run_id\":\"run_01J9ZQ3M5K7P\",\"schema_version\":\"aegis.intent/v1\",\"target\":\"gmail:operator@example.com\",\"tool\":\"composio.gmail_send_email\"}",
+  "intent_hash": "eecdc4892f659e3ea64f9fb17f4d3c53b75acc7d300e146fa64aea210fb562e5",
+  "capability": {
+    "v": 1,
+    "identifier": "eecdc4892f659e3ea64f9fb17f4d3c53b75acc7d300e146fa64aea210fb562e5",
+    "caveats": [
+      {
+        "k": "intent_hash",
+        "v": "eecdc4892f659e3ea64f9fb17f4d3c53b75acc7d300e146fa64aea210fb562e5"
+      },
+      {
+        "k": "nonce",
+        "v": "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+      },
+      {
+        "k": "issued_at",
+        "v": 1700000000
+      },
+      {
+        "k": "expiry",
+        "v": 1700000300
+      },
+      {
+        "k": "max_risk",
+        "v": "high"
+      },
+      {
+        "k": "target",
+        "v": "gmail:operator@example.com"
+      },
+      {
+        "k": "run_id",
+        "v": "run_01J9ZQ3M5K7P"
+      },
+      {
+        "k": "agent_id",
+        "v": "user_42"
+      },
+      {
+        "k": "single_use",
+        "v": true
+      }
+    ],
+    "signature": "e0487317bf86e6551e1dd19f30279e759c83a4e4e94a68ae03cf6f52e7157e09"
+  },
+  "verify": {
+    "now": 1700000100,
+    "ok": true,
+    "reason": "ok"
+  },
+  "expired_verify": {
+    "ok": false,
+    "reason": "expired"
+  },
+  "tampered_intent_verify": {
+    "ok": false,
+    "reason": "identifier_mismatch"
+  },
+  "tampered_capability_verify": {
+    "ok": false,
+    "reason": "bad_signature"
+  },
+  "payment_intent": {
+    "schema_version": "aegis.intent/v1",
+    "run_id": "run_payment_01",
+    "agent_id": "user_42",
+    "tool": "composio.payment_send",
+    "action_class": "critical",
+    "args": {
+      "to": "vendor@example.com",
+      "amount": 500
+    },
+    "target": "bank:vendor@example.com",
+    "risk": "critical",
+    "policy_version": "policy-v1",
+    "nonce": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "issued_at": 1700000000,
+    "expiry": 1700000300
+  },
+  "payment_capability": {
+    "v": 1,
+    "identifier": "5d8d4ac78f2a69e5866e012a6536a60a66d381b08399e7f2410beefd241d6e3b",
+    "caveats": [
+      {
+        "k": "intent_hash",
+        "v": "5d8d4ac78f2a69e5866e012a6536a60a66d381b08399e7f2410beefd241d6e3b"
+      },
+      {
+        "k": "nonce",
+        "v": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+      },
+      {
+        "k": "issued_at",
+        "v": 1700000000
+      },
+      {
+        "k": "expiry",
+        "v": 1700000300
+      },
+      {
+        "k": "max_risk",
+        "v": "critical"
+      },
+      {
+        "k": "target",
+        "v": "bank:vendor@example.com"
+      },
+      {
+        "k": "run_id",
+        "v": "run_payment_01"
+      },
+      {
+        "k": "agent_id",
+        "v": "user_42"
+      },
+      {
+        "k": "single_use",
+        "v": true
+      }
+    ],
+    "signature": "e6a0d4b4daad054d1e1a86b77e57c0fbc2566ad95642e83bd1d27e55cc4e4373"
+  },
+  "attenuated": {
+    "amount_ok_capability": {
+      "v": 1,
+      "identifier": "5d8d4ac78f2a69e5866e012a6536a60a66d381b08399e7f2410beefd241d6e3b",
+      "caveats": [
+        {
+          "k": "intent_hash",
+          "v": "5d8d4ac78f2a69e5866e012a6536a60a66d381b08399e7f2410beefd241d6e3b"
+        },
+        {
+          "k": "nonce",
+          "v": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        },
+        {
+          "k": "issued_at",
+          "v": 1700000000
+        },
+        {
+          "k": "expiry",
+          "v": 1700000300
+        },
+        {
+          "k": "max_risk",
+          "v": "critical"
+        },
+        {
+          "k": "target",
+          "v": "bank:vendor@example.com"
+        },
+        {
+          "k": "run_id",
+          "v": "run_payment_01"
+        },
+        {
+          "k": "agent_id",
+          "v": "user_42"
+        },
+        {
+          "k": "single_use",
+          "v": true
+        },
+        {
+          "k": "max_amount",
+          "v": 500
+        }
+      ],
+      "signature": "0daf563806e05fd427b9696e7fa5307b3a8a555d99dcf89e16162455e0c72eb8"
+    },
+    "amount_ok_verify": {
+      "ok": true,
+      "reason": "ok"
+    },
+    "amount_too_low_verify": {
+      "ok": false,
+      "reason": "caveat_mismatch:max_amount"
+    },
+    "domain_ok_verify": {
+      "ok": true,
+      "reason": "ok"
+    },
+    "domain_bad_verify": {
+      "ok": false,
+      "reason": "caveat_mismatch:target_domain"
+    }
+  },
+  "ledger_payloads": [
+    {
+      "kind": "intent",
+      "intent_hash": "eecdc4892f659e3ea64f9fb17f4d3c53b75acc7d300e146fa64aea210fb562e5"
+    },
+    {
+      "kind": "approval",
+      "decision": "approved",
+      "approver": "user_42"
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "prev_root": "01d743f04a0536009893d732d0a73b0a9d32de2cef36700a671dc5e3e3061eda",
+      "payload": {
+        "kind": "intent",
+        "intent_hash": "eecdc4892f659e3ea64f9fb17f4d3c53b75acc7d300e146fa64aea210fb562e5"
+      },
+      "hash": "1b50d6fc48689fcefb71389991bdc82d953d87341dd88ecd7c241401526adfe7",
+      "root": "8e4121a2e66c3c89145b8d2b45f2d5995c621bb9f9e129f16914dcbb4d147b3c"
+    },
+    {
+      "seq": 2,
+      "prev_root": "8e4121a2e66c3c89145b8d2b45f2d5995c621bb9f9e129f16914dcbb4d147b3c",
+      "payload": {
+        "kind": "approval",
+        "decision": "approved",
+        "approver": "user_42"
+      },
+      "hash": "9f27fbc9136175cc8c864bf320d483c3c4477d9b07941b5ca7b281ed8b91c173",
+      "root": "571250ced64e62308ae21004c4a5dd50b9ac2d8aeab01c2020c029d628defe1d"
+    }
+  ]
+}

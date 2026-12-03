@@ -1,0 +1,29 @@
+# Dockerfile-specific ignore file (takes precedence over the context .dockerignore).
+# Kept in sync with the repository-root .dockerignore.
+
+.env
+.env.*
+**/.env
+**/.env.*
+infra/certs/
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+
+node_modules
+**/node_modules
+.next
+**/.next
+.turbo
+**/.turbo
+dist
+**/dist
+*.tsbuildinfo
+
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store

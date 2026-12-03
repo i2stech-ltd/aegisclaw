@@ -1,0 +1,23 @@
+{$DOMAIN_NAME} {
+	encode zstd gzip
+
+	# The Guardian serves /ui plus the authoritative JSON API. Add a separate
+	# Brain service route here when the Next.js runtime is deployed.
+	handle /guardian/* {
+		uri strip_prefix /guardian
+		reverse_proxy guardian:8787
+	}
+
+	handle {
+		reverse_proxy guardian:8787
+	}
+
+	request_body {
+		max_size 16MB
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

@@ -1,0 +1,44 @@
+# Production Brain image.
+#
+# Multi-stage on purpose: build-time env placeholders exist only in the builder
+# stage. The runtime image starts with a clean process environment; every real
+# secret is injected by docker compose at runtime.
+FROM node:22-bookworm-slim AS builder
+
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl \
+ && rm -rf /var/lib/apt/lists/*
+RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
+
+WORKDIR /app
+COPY . .
+
+ARG NEXT_PUBLIC_APP_URL=https://localhost
+ENV NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL} \
+    NODE_ENV=production \
+    BETTER_AUTH_SECRET=build-placeholder-not-a-secret \
+    CRON_SECRET=build-placeholder-not-a-secret \
+    AEGIS_BRAIN_TOKEN=build-placeholder-not-a-token \
+    AEGIS_GUARDIAN_URL=http://guardian:8787 \
+    DATABASE_URL=postgresql://build:build@localhost:5432/build \
+    RATE_LIMIT_FAIL_MODE=closed \
+    ALLOW_OPEN_SIGNUP=false
+
+RUN pnpm install --frozen-lockfile \
+ && pnpm --filter @aegis/brain exec prisma generate \
+ && pnpm --filter @aegis/brain exec next build
+
+
+FROM node:22-bookworm-slim AS runner
+
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl \
+ && rm -rf /var/lib/apt/lists/*
+RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
+
+WORKDIR /app
+COPY --from=builder /app .
+
+ENV NODE_ENV=production \
+    PORT=3000
+
+EXPOSE 3000
+CMD ["pnpm", "--filter", "@aegis/brain", "start"]

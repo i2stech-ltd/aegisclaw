@@ -1,0 +1,42 @@
+# Single-VPS production site for AEGISCLAW.
+#
+# Public:
+#   /                         Brain UI, tRPC, chat, companion HUD/chat
+#   /guardian/ledger/verify   verify-only Guardian read via companion gateway
+#   /guardian/anchors/verify  verify-only Guardian read via companion gateway
+#
+# Not public:
+#   Guardian API and Mission Control. Approvers reach them over an SSH tunnel
+#   to 127.0.0.1:8787 with an imported approver client certificate.
+
+{$DOMAIN_NAME} {
+	encode zstd gzip
+
+	@verify path /guardian/ledger/verify /guardian/anchors/verify
+
+	handle @verify {
+		uri strip_prefix /guardian
+		reverse_proxy https://guardian:8787 {
+			transport http {
+				tls
+				tls_trust_pool file {$AEGIS_GUARDIAN_SERVER_CA}
+				tls_client_auth {$AEGIS_COMPANION_GATEWAY_CERT} {$AEGIS_COMPANION_GATEWAY_KEY}
+				tls_server_name guardian
+			}
+			header_up Host guardian:8787
+		}
+	}
+
+	handle {
+		reverse_proxy brain:3000
+	}
+
+	request_body {
+		max_size 32MB
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

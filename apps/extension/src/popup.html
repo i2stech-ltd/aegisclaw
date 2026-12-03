@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AEGISCLAW Companion</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="popup">
+    <main class="card">
+      <header class="header">
+        <h1>AEGISCLAW companion</h1>
+        <p class="muted">Read-only trust HUD</p>
+      </header>
+
+      <p id="pairing-notice" class="notice" role="status" hidden>
+        Not paired. Add your companion tokens in Settings.
+      </p>
+
+      <section class="block" aria-labelledby="ledger-heading">
+        <h2 id="ledger-heading">Guardian ledger</h2>
+        <p id="ledger-status" class="status" role="status" aria-live="polite">
+          Checking ledger…
+        </p>
+      </section>
+
+      <section class="block" aria-labelledby="decisions-heading">
+        <h2 id="decisions-heading">Pending decisions</h2>
+        <p id="hud-count" class="status" role="status" aria-live="polite">
+          Loading trust HUD…
+        </p>
+        <ul id="hud-list" class="entry-list"></ul>
+        <a id="mission-link" class="link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          Open Mission Control
+        </a>
+      </section>
+
+      <section class="block" aria-labelledby="chat-heading">
+        <h2 id="chat-heading">Chat</h2>
+        <button id="send-page" class="button" type="button">Send page to chat</button>
+        <p id="send-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer">
+        <button id="open-options" class="link-button" type="button">Settings</button>
+        <span class="muted">No decision authority</span>
+      </footer>
+    </main>
+    <script type="module" src="../dist/popup.js"></script>
+  </body>
+</html>

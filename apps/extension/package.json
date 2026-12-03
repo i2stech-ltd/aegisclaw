@@ -1,0 +1,16 @@
+{
+  "name": "@aegis-companion/extension",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Read-only AEGISCLAW companion browser extension (Chrome and Firefox MV3)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test && node scripts/check-manifest.mjs",
+    "check:manifest": "node scripts/check-manifest.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

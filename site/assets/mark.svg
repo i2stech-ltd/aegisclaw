@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AEGISCLAW mark">
+  <defs>
+    <linearGradient id="g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#57e0c0"/>
+      <stop offset="1" stop-color="#8aa4ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 8 13v18c0 14.9 10.2 25.8 24 29 13.8-3.2 24-14.1 24-29V13L32 4Z" fill="#0b1220" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 13.5 15 20v11c0 10.6 7.1 18.6 17 21.2 9.9-2.6 17-10.6 17-21.2V20l-17-6.5Z" fill="none" stroke="#1f3350" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22 32.5l7 7 13-14" fill="none" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
