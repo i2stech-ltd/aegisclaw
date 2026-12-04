@@ -379,9 +379,44 @@ p { margin: 0 0 1em; }
 /* ---------- Autopilot badge ---------- */
 
 .autopilot-badge {
+  grid-column: 1 / -1;
   border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-top: 12px;
+  background: linear-gradient(90deg, rgba(230, 0, 0, 0.08), transparent);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.autopilot-badge strong {
+  color: var(--accent);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+
+/* ---------- Hero 24/7 Autopilot badge ---------- */
+
+.hero-badge {
+  margin: 24px 0;
+  padding: 16px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-badge .badge-text {
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.hero-badge .badge-desc {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
 /* ---------- Reveal (progressive enhancement) ---------- */
