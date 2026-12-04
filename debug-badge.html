@@ -1,0 +1,68 @@
+<!-- Debug Netlify Badge -->
+<!DOCTYPE html>
+<html><body>
+<script>
+fetch('https://aegisclaw.netlify.app/')
+  .then(r => r.text())
+  .then(t => {
+    const lower = t.toLowerCase();
+    console.log('=== NETLIFY BADGE CHECK ===');
+    
+    if (lower.includes('powered by netlify')) console.log('Found: Powered by Netlify text');
+    if (lower.includes('netlify-badge')) console.log('Found: netlify-badge class');
+    if (lower.includes('built with netlify')) console.log('Found: Built with Netlify');
+    if (lower.includes('show netlify')) console.log('Found: Show netlify option');
+    
+    // Look for Netlify hosting comment
+    if (lower.includes('this site is hosted on netlify')) {
+      console.log('Found: Netlify hosting comment');
+      const commentMatch = t.match(/<!--[\s\S]*?-->/);
+      if (commentMatch) console.log('Comment:', commentMatch[0].substring(0, 300));
+    }
+    
+    // Look for script tags
+    const scriptMatches = t.match(/<script[^>]*>[\s\S]*?<\/script>/gi);
+    if (scriptMatches) {
+      console.log('\n=== SCRIPT TAGS (netlify/badge related) ===');
+      scriptMatches.forEach((s, i) => {
+        const lowerS = s.toLowerCase();
+        if (lowerS.includes('netlify') || lowerS.includes('badge')) {
+          console.log('Script', i, 'contains netlify/badge');
+          console.log('  Opening:', s.substring(0, 150));
+        }
+      });
+    }
+    
+    // Look for elements with netlify in class or id
+    const elRegex = /<[^>]*(?:netlify|badge)[^>]*>/gi;
+    let match;
+    let count = 0;
+    while ((match = elRegex.exec(t)) !== null && count < 20) {
+      console.log('Element', count, ':', match[0].substring(0, 200));
+      count++;
+    }
+    
+    // Print page title and meta tags
+    const titleMatch = t.match(/<title>([\s\S]*?)<\/title>/);
+    if (titleMatch) console.log('\nTitle:', titleMatch[1]);
+    
+    // Print the end of body to check for injected badges
+    const bodyEnd = t.substring(t.lastIndexOf('</body>'));
+    console.log('\n=== END OF BODY (last 500 chars) ===');
+    console.log(bodyEnd.substring(0, 500));
+    
+    // Look for any div with 'powered' or 'netlify' near end
+    const poweredIdx = t.lastIndexOf('powered');
+    if (poweredIdx > 0) {
+      console.log('\n=== Last powered occurrence ===');
+      console.log('Index:', poweredIdx);
+      console.log('Context:', t.substring(Math.max(0, poweredIdx-100), poweredIdx+100));
+    }
+    
+    // Print first 500 and last 500 for full picture
+    console.log('\n=== FIRST 500 CHARS ===');
+    console.log(t.substring(0, 500));
+  })
+  .catch(e => console.error('Error:', e));
+</script>
+</body></html>
