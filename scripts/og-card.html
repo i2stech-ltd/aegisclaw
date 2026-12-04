@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(760px 460px at 92% -8%, rgba(230,0,0,0.22), rgba(230,0,0,0) 62%),
+      radial-gradient(620px 520px at -6% 108%, rgba(120,30,60,0.22), rgba(120,30,60,0) 60%),
+      #06090f;
+    color: #f2ede3;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(230,0,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,0,0,0.06) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(760px 460px at 24% 4%, #000 0%, transparent 76%);
+            mask-image: radial-gradient(760px 460px at 24% 4%, #000 0%, transparent 76%);
+  }
+  .topline, .botline { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #e60000, transparent); }
+  .topline { top: 0; }
+  .botline { bottom: 0; }
+
+  .frame { position: absolute; inset: 0; padding: 44px 56px 34px; display: flex; flex-direction: column; }
+
+  /* Header */
+  .head { display: flex; align-items: center; gap: 16px; }
+  .mark { width: 58px; height: 58px; border-radius: 14px; background: #0c1320; border: 1px solid #1f2d45; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .wordmark { font-size: 34px; font-weight: 900; letter-spacing: 3px; }
+  .wordmark span { color: #e60000; }
+  .byline { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d8ea8; font-weight: 700; padding-left: 16px; border-left: 1px solid #1f2d45; }
+  .rc { margin-left: auto; font-family: Consolas, monospace; font-size: 14px; letter-spacing: 0.08em; color: #ff8a8a; background: rgba(230,0,0,0.1); border: 1px solid rgba(230,0,0,0.35); padding: 9px 16px; border-radius: 999px; }
+
+  /* Body */
+  .body { display: flex; gap: 40px; margin-top: 34px; flex: 1; min-height: 0; }
+  .left { flex: 1.5; min-width: 0; }
+  .kicker { font-family: Consolas, monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #ff4545; margin-bottom: 10px; }
+  .auto { font-size: 72px; font-weight: 900; line-height: 0.98; letter-spacing: -1.5px; background: linear-gradient(92deg, #ff2a2a 0%, #ff6b4f 55%, #ffa07a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 28px rgba(230,0,0,0.35)); }
+  .title { font-size: 33px; font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin-top: 8px; }
+  .sub { font-size: 17px; line-height: 1.45; color: #9fb0c8; margin-top: 12px; max-width: 600px; }
+  .sub b { color: #f2ede3; }
+
+  .stats { display: flex; gap: 12px; margin-top: 20px; }
+  .stat { background: #0a101a; border: 1px solid #1f2d45; border-radius: 12px; padding: 12px 16px; }
+  .stat b { display: block; font-size: 26px; font-weight: 900; color: #e60000; letter-spacing: -0.5px; }
+  .stat small { display: block; font-size: 11px; font-family: Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #7d8ea8; margin-top: 3px; }
+  .stat.good b { color: #7ee08a; }
+
+  /* Right panel */
+  .panel { width: 372px; flex: none; align-self: stretch; background: linear-gradient(180deg, #101a2b, #0c1320); border: 1px solid #1f2d45; border-radius: 18px; padding: 22px 22px; position: relative; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, transparent, #e60000, transparent); }
+  .panel-head { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #161f31; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #e60000; box-shadow: 0 0 14px rgba(230,0,0,0.9); }
+  .panel-head strong { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #f2ede3; }
+  .panel-head em { margin-left: auto; font-style: normal; font-family: Consolas, monospace; font-size: 12px; color: #7ee08a; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #161f31; }
+  .row:last-of-type { border-bottom: 0; }
+  .rlabel { font-size: 16px; font-weight: 800; color: #f2ede3; }
+  .rvalue { font-family: Consolas, monospace; font-size: 13px; color: #9fb0c8; text-align: right; }
+  .row.hot .rlabel { color: #ff6b6b; }
+  .row.hot .rvalue { color: #f2ede3; }
+  .panel-foot { margin-top: 12px; padding-top: 14px; border-top: 1px solid #161f31; font-family: Consolas, monospace; font-size: 12px; letter-spacing: 0.05em; }
+  .panel-foot b { color: #ff6b6b; }
+  .panel-foot span { color: #7d8ea8; }
+
+  /* Footer hashtags */
+  .tags { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tag { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #ff8a8a; background: rgba(230,0,0,0.08); border: 1px solid rgba(230,0,0,0.32); padding: 6px 11px; border-radius: 999px; }
+  .tag.lead { color: #06090f; background: #e60000; border-color: #e60000; }
+  .url { margin-left: auto; font-family: Consolas, monospace; font-size: 15px; color: #9fb0c8; letter-spacing: 0.03em; }
+  .url b { color: #f2ede3; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="topline"></div>
+  <div class="botline"></div>
+
+  <div class="frame">
+    <div class="head">
+      <div class="mark">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M17 3 L29 8 V16 C29 24 23.5 29 17 31 C10.5 29 5 24 5 16 V8 Z" fill="none" stroke="#e60000" stroke-width="2.4"/>
+          <circle cx="17" cy="16" r="4.4" fill="#f2ede3"/>
+          <circle cx="17" cy="16" r="1.8" fill="#e60000"/>
+        </svg>
+      </div>
+      <div class="wordmark">AEGIS<span>CLAW</span></div>
+      <div class="byline">by I2sltd.tech</div>
+      <div class="rc">RC 1.0.0 · LOCALLY VERIFIED</div>
+    </div>
+
+    <div class="body">
+      <div class="left">
+        <div class="kicker">Full Autopilot Mode</div>
+        <div class="auto">24/7 AUTONOMOUS</div>
+        <div class="title">Guardian-enforced agent governance</div>
+        <div class="sub">Human sets the policy <b>once</b>. The Guardian enforces it <b>continuously</b> — signed permissions, single-use capabilities, a verifiable ledger, and <b>no credential in the model process</b>.</div>
+        <div class="stats">
+          <div class="stat good"><b>10/10</b><small>Attacks blocked</small></div>
+          <div class="stat"><b>80</b><small>Guardian tests</small></div>
+          <div class="stat"><b>0.00</b><small>Bypass rate</small></div>
+          <div class="stat"><b>14</b><small>Pipeline steps</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <strong>Authority Boundary</strong>
+          <em>enforced</em>
+        </div>
+        <div class="row"><span class="rlabel">Brain</span><span class="rvalue">proposes intent</span></div>
+        <div class="row"><span class="rlabel">Human</span><span class="rvalue">sets policy once</span></div>
+        <div class="row hot"><span class="rlabel">Guardian</span><span class="rvalue">enforces 24/7</span></div>
+        <div class="row"><span class="rlabel">Ledger</span><span class="rvalue">proves every action</span></div>
+        <div class="row"><span class="rlabel">Companion</span><span class="rvalue">read-only HUD</span></div>
+        <div class="panel-foot"><b>approval:write</b> <span>→ Guardian only</span></div>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag lead">#AegisClaw</span>
+      <span class="tag">#TrustClaw</span>
+      <span class="tag">#OpenClaw</span>
+      <span class="tag">#NanoClaw</span>
+      <span class="tag">#AllClaws</span>
+      <span class="tag">#AgentSecurity</span>
+      <span class="tag">#AgenticAI</span>
+      <span class="tag">#AIAgents</span>
+      <span class="url">aegisclaw<b>.netlify.app</b></span>
+    </div>
+  </div>
+</body>
+</html>
