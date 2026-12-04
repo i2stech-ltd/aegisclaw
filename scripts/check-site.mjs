@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', 'site');
 
-const pages = ['index.html', '404.html'];
+const pages = ['index.html', 'about.html', 'evidence.html', 'compare.html', '404.html'];
 let failures = 0;
 const fail = (message) => {
   failures += 1;
